@@ -1,0 +1,301 @@
+{
+  "construction_notes": "Repair for the semantic-review finding that DIVERSION_IN_FASS and DIVERSION_IN_WILDANDSCENIC were derived from claim flags whose empty versus nonempty status was strongly outcome-associated and not plausibly populated at filing. Both fields are removed from FEATURES and from the source-column mapping; their source columns are no longer parsed or shipped. POLY_SOURCE is also removed after the same review reported 27.8 percent empty for Cancelled versus 3.8 percent empty for Approved, and no publisher evidence documents intake-time population; retaining it without an audit would repeat the same leakage. Population, target, fixed chronological splits, row checks, and asserted counts are unchanged: 109,564 source relationship rows, 24,553 distinct applications, 4,226 terminal cohort, 2,973/464 train, 623/198 eval, 630/203 holdout, and 865 positives. The feature table is regenerated with the remaining declared columns only. DIVERSION_IN_DELTA remains from POLY_DELTA_ACP with the existing loose-proxy caveat. Missing semantic evidence: no historical availability ledger exists; no publisher evidence establishes that the remaining geospatial attributes were populated at filing; latitude and longitude are selected independently by first nonzero source-order value, so a latitude and longitude can come from different relationship rows; no persistence score column exists, so references stay null. Cancelled still combines withdrawal and administrative cancellation. No fixture labels, post-hoc beneficial-use fields, or auxiliary evaluation files are produced.",
+  "quality": {
+    "carry_columns": [],
+    "contract": {
+      "limitations": [
+        "Current-snapshot retrospective extract; historical filing-time availability of features and labels is not ledgered.",
+        "Cohort requires a terminal status by the snapshot, so Active and Submitted - Pending Acceptance applications are excluded; this is outcome-dependent selection.",
+        "Only applications with at least one mapped geospatial relationship row are present; applications without a mapped feature are excluded.",
+        "Cancelled combines applicant withdrawal and administrative cancellation.",
+        "DIVERSION_IN_FASS, DIVERSION_IN_WILDANDSCENIC, and POLY_SOURCE were removed from the shipped feature set after prior review found outcome-aligned missingness and no publisher evidence of intake-time population; this does not change the population, target, or fixed splits.",
+        "Multi-valued geospatial fields are sorted pipe-joined; latitude and longitude use the first nonempty nonzero source-order value; no imputation.",
+        "Numeric zero latitude or longitude is treated as the publisher missing sentinel; applications with only 0,0 coordinate rows have empty coordinates.",
+        "The beneficial-use fields WR_APP_CLAIM_BENEFICIALPURPOSESOFUSE and GR_PURPOSE_OF_USE are excluded as post-hoc or authorized-use fields; no INSTREAMFLOW feature is shipped.",
+        "POLY_DELTA_ACP is documented as a Delta ACP OpenET flag, so DIVERSION_IN_DELTA is a loose proxy for Delta location.",
+        "Missing values are left empty, not zero.",
+        "No persistence score column is available for a reference model.",
+        "Water-right outcomes depend on unobserved protests, water availability, and policy changes.",
+        "The geospatial extract contains no participant names; the separate Participants dataset was not used."
+      ]
+    },
+    "evaluation_contract": {
+      "access": "isolated_rows",
+      "cross_row_audit": {
+        "auxiliary_files_review": "Only the three declared CSV splits; no auxiliary evaluation files",
+        "probes": [],
+        "rationale": "One row per application; splits are disjoint by APP_APPLIED_DATE; no application crosses splits; removed leaky claim flags and POLY_SOURCE are not shipped; no shared label-derived rate is shipped."
+      },
+      "feature_evidence": {
+        "APP_APPLIED_DATE": {
+          "availability": "Observed in the current header; publisher dictionary describes the date the application was signed and submitted; parsed to a calendar date.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "verified"
+        },
+        "APP_IDENTIFICATION_NUMBER": {
+          "availability": "Observed in the current header; application key.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "verified"
+        },
+        "DIVERSION_IN_DELTA": {
+          "availability": "Derived from POLY_DELTA_ACP in the current mapped extract; publisher documents POLY_DELTA_ACP as a Delta ACP OpenET flag, so this is a loose proxy; mapping date and filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "POLY_BASIN_NAME": {
+          "availability": "Present in the current mapped extract; filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "POLY_COUNTY": {
+          "availability": "Present in the current mapped extract; mapped geometry may postdate filing; filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "POLY_HUC8": {
+          "availability": "Present in the current mapped extract; filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "POLY_LATITUDE": {
+          "availability": "Present in the current mapped extract; numeric zero treated as the publisher missing sentinel; first nonzero nonempty source-order selection and filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "POLY_LONGITUDE": {
+          "availability": "Present in the current mapped extract; numeric zero treated as the publisher missing sentinel; first nonzero nonempty source-order selection and filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "POLY_WATERSHED_NAME": {
+          "availability": "Present in the current mapped extract; filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "WR_APP_CLAIM_TYPE": {
+          "availability": "Present in the current extract; filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        },
+        "WR_APP_SUBTYPE": {
+          "availability": "Present in the current extract; filing-time availability assumed.",
+          "source": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "status": "assumed"
+        }
+      },
+      "limitations": [
+        "Current-snapshot retrospective extract; historical filing-time availability of features and labels is not ledgered.",
+        "Cohort requires a terminal status by the snapshot, so Active and Submitted - Pending Acceptance applications are excluded; this is outcome-dependent selection.",
+        "Only applications with at least one mapped geospatial relationship row are present; applications without a mapped feature are excluded.",
+        "Cancelled combines applicant withdrawal and administrative cancellation.",
+        "DIVERSION_IN_FASS, DIVERSION_IN_WILDANDSCENIC, and POLY_SOURCE were removed from the shipped feature set after prior review found outcome-aligned missingness and no publisher evidence of intake-time population; this does not change the population, target, or fixed splits.",
+        "Multi-valued geospatial fields are sorted pipe-joined; latitude and longitude use the first nonempty nonzero source-order value; no imputation.",
+        "Numeric zero latitude or longitude is treated as the publisher missing sentinel; applications with only 0,0 coordinate rows have empty coordinates.",
+        "The beneficial-use fields WR_APP_CLAIM_BENEFICIALPURPOSESOFUSE and GR_PURPOSE_OF_USE are excluded as post-hoc or authorized-use fields; no INSTREAMFLOW feature is shipped.",
+        "POLY_DELTA_ACP is documented as a Delta ACP OpenET flag, so DIVERSION_IN_DELTA is a loose proxy for Delta location.",
+        "Missing values are left empty, not zero.",
+        "No persistence score column is available for a reference model.",
+        "Water-right outcomes depend on unobserved protests, water availability, and policy changes.",
+        "The geospatial extract contains no participant names; the separate Participants dataset was not used."
+      ],
+      "selection": {
+        "evidence": "APP_APPLIED_DATE is the filing and submission date; application-side and mapped-location fields are used as filing-time predictors; APP_STATUS is the later lifecycle outcome. The cohort requires a terminal status by the snapshot, which is outcome-dependent and declared in limitations; no target-value-based sampling is used. Leaky claim flags and POLY_SOURCE are not shipped.",
+        "kind": "prediction_time"
+      },
+      "training_label_timing": "unverified",
+      "use": "retrospective_research",
+      "vintage": {
+        "evidence": "Publisher package metadata and the live ZIP were observed on 2026-12-14; APP_STATUS is described as the current lifecycle status, and no historical vintage ledger was supplied.",
+        "kind": "current_snapshot"
+      }
+    },
+    "event_key_column": "APP_APPLIED_DATE",
+    "expected_duplicate_ids": 0,
+    "features": [
+      "WR_APP_CLAIM_TYPE",
+      "WR_APP_SUBTYPE",
+      "DIVERSION_IN_DELTA",
+      "POLY_COUNTY",
+      "POLY_HUC8",
+      "POLY_BASIN_NAME",
+      "POLY_WATERSHED_NAME",
+      "POLY_LATITUDE",
+      "POLY_LONGITUDE"
+    ],
+    "features_documented_at": "prediction_time",
+    "high_cardinality_columns": [
+      "APP_APPLIED_DATE",
+      "POLY_COUNTY",
+      "POLY_HUC8",
+      "POLY_BASIN_NAME",
+      "POLY_WATERSHED_NAME",
+      "POLY_LATITUDE",
+      "POLY_LONGITUDE"
+    ],
+    "id_columns": [
+      "APP_IDENTIFICATION_NUMBER"
+    ],
+    "label_source_columns": [
+      "APP_STATUS"
+    ],
+    "measurements": [
+      {
+        "column": "POLY_LATITUDE",
+        "frame": "mapped feature latitude; first nonempty nonzero value in source row order per application; numeric zero is the publisher missing sentinel",
+        "unit": "decimal degrees WGS84"
+      },
+      {
+        "column": "POLY_LONGITUDE",
+        "frame": "mapped feature longitude; first nonempty nonzero value in source row order per application; numeric zero is the publisher missing sentinel",
+        "unit": "decimal degrees WGS84"
+      }
+    ],
+    "name": "calwatrs-water-right-application-failure",
+    "positive_events": {
+      "eval": {
+        "distinct_events": 623,
+        "positives": 198
+      },
+      "holdout": {
+        "distinct_events": 630,
+        "positives": 203
+      }
+    },
+    "positive_label": 1,
+    "post_hoc_columns": [
+      "WR_APP_CLAIM_STATUS",
+      "WR_APP_FACEVALUE",
+      "WR_APP_CLAIM_REVOKE_REJECT_INACTIVATION_DATE",
+      "POLY_MAXFLOWRATE",
+      "WR_APP_ANNUAL_FEE_STATUS",
+      "WR_CLAIM_CURTAILMENT_STATUS",
+      "GR_STATUS",
+      "GR_END_DATE",
+      "WR_APP_CLAIM_BENEFICIALPURPOSESOFUSE",
+      "GR_PURPOSE_OF_USE"
+    ],
+    "selection": {
+      "evidence": "APP_APPLIED_DATE is the filing and submission date; application and mapped location attributes are filing-time predictors; APP_STATUS is the later lifecycle outcome. Terminal-status eligibility is outcome-dependent and declared in limitations. Leaky claim flags and POLY_SOURCE are excluded.",
+      "kind": "prediction_time"
+    },
+    "split_windows": {
+      "eval": {
+        "end": "2011-01-01T00:00:00.000",
+        "start": "2001-01-01T00:00:00.000"
+      },
+      "holdout": {
+        "end": "2016-01-01T00:00:00.000",
+        "start": "2011-01-01T00:00:00.000"
+      },
+      "train": {
+        "end": "2001-01-01T00:00:00.000",
+        "start": "1990-01-01T00:00:00.000"
+      }
+    },
+    "splits": {
+      "eval": "public/eval.csv",
+      "holdout": "private/holdout.csv",
+      "train": "public/train.csv"
+    },
+    "target": "cancelled_or_rejected",
+    "task": {
+      "decision_user": "California State Water Resources Control Board permitting staff triaging new applications, and prospective applicants assessing filing risk.",
+      "features": [
+        {
+          "availability": "Present in the current extract; filing-time availability assumed because no historical ledger was supplied.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "Type of water-right claim or application recorded with the application, for example Appropriative, Riparian, or Registration.",
+          "name": "WR_APP_CLAIM_TYPE"
+        },
+        {
+          "availability": "Present in the current extract; filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "Application subtype recorded with the application, for example Registration Domestic or Stockpond.",
+          "name": "WR_APP_SUBTYPE"
+        },
+        {
+          "availability": "Derived from POLY_DELTA_ACP in the current mapped extract; mapping date and filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "Derived from POLY_DELTA_ACP; raw values are pipe-joined across mapped rows. The publisher flag is a Delta ACP OpenET indicator, so this is a loose proxy for a Sacramento-San Joaquin Delta location rather than a verified geographic Delta indicator.",
+          "name": "DIVERSION_IN_DELTA"
+        },
+        {
+          "availability": "Current mapped field; mapped geometry may postdate filing; filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "Sorted pipe-joined unique county values across the application mapped geospatial rows.",
+          "name": "POLY_COUNTY"
+        },
+        {
+          "availability": "Current mapped field; filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "Sorted pipe-joined unique 8-digit hydrologic unit codes across mapped rows.",
+          "name": "POLY_HUC8"
+        },
+        {
+          "availability": "Current mapped field; filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "Sorted pipe-joined unique subbasin names across mapped rows.",
+          "name": "POLY_BASIN_NAME"
+        },
+        {
+          "availability": "Current mapped field; filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "Sorted pipe-joined unique watershed names across mapped rows.",
+          "name": "POLY_WATERSHED_NAME"
+        },
+        {
+          "availability": "Current mapped field; numeric zero treated as the publisher missing sentinel; first nonzero nonempty source-order selection and filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "First nonempty nonzero latitude in source row order across mapped rows; decimal degrees WGS84; numeric zero is the publisher missing sentinel and becomes empty.",
+          "name": "POLY_LATITUDE"
+        },
+        {
+          "availability": "Current mapped field; numeric zero treated as the publisher missing sentinel; first nonzero nonempty source-order selection and filing-time availability assumed.",
+          "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+          "meaning": "First nonempty nonzero longitude in source row order across mapped rows; decimal degrees WGS84; numeric zero is the publisher missing sentinel and becomes empty.",
+          "name": "POLY_LONGITUDE"
+        }
+      ],
+      "outcome_horizon": "Terminal application status observed by the 2026-12-14 dataset snapshot; the 2011-2015 holdout has at least about 11 years of follow-up.",
+      "population": "Applications with a non-null APP_IDENTIFICATION_NUMBER, a valid APP_APPLIED_DATE from 1990-01-01 through 2015-12-31, at least one geospatial relationship row, and a terminal APP_STATUS in Approved, Cancelled, or Rejected; one row per application after deterministic dedupe. Active and Submitted - Pending Acceptance are excluded and counted.",
+      "prediction_time": "At the application filing date APP_APPLIED_DATE, before acceptance or any decision; features are application-side or mapped location attributes from a current snapshot, with historical availability assumed. Claim flags and POLY_SOURCE are not used because prior review found outcome-aligned missingness without evidence of intake-time population.",
+      "question": "Will a new California water-right application be cancelled or rejected rather than approved?",
+      "simple_references": "Majority class Approved per split; application-year and decade base rates; application-type and county or basin base rates.",
+      "split_policy": "Fixed chronological boundaries by APP_APPLIED_DATE: train 1990-01-01 to 2000-12-31 (2,973 applications; 464 cancelled/rejected), eval 2001-01-01 to 2010-12-31 (623; 198), holdout 2011-01-01 to 2015-12-31 (630; 203). No random shuffling; no application crosses splits.",
+      "usefulness": "Predicts a later administrative outcome from filing-time application and mapped location attributes; the label is not a copy of an input field. This is retrospective snapshot research, not a historical forecasting claim."
+    },
+    "time_column": "APP_APPLIED_DATE",
+    "timing": {
+      "features": {
+        "period": null,
+        "published_days_after_period_end": null,
+        "source_kind": "administrative_record"
+      },
+      "observations": [],
+      "prediction_instant": {
+        "citation": "APP_APPLIED_DATE is the application filing date in the CalWATRS extract; no reporting period or publication lag is defined.",
+        "days_after_period_end": null,
+        "kind": "administrative_record",
+        "period": null
+      },
+      "row_selection": {
+        "fields": [
+          "APP_IDENTIFICATION_NUMBER",
+          "APP_APPLIED_DATE",
+          "APP_STATUS"
+        ],
+        "rule": "Keep non-null application identifiers with APP_APPLIED_DATE from 1990-01-01 through 2015-12-31 and terminal APP_STATUS in Approved, Cancelled, or Rejected; one row per application. Active and Submitted - Pending Acceptance are counted and excluded. Geospatial relationship presence is inherent in the extract; numeric zero coordinates are treated as missing and do not affect eligibility."
+      }
+    },
+    "vintage": {
+      "evidence": "Publisher package metadata and the live ZIP were observed on 2026-12-14; APP_STATUS is current lifecycle status; no historical vintage ledger was supplied.",
+      "kind": "current_snapshot"
+    }
+  },
+  "references": {
+    "entity_columns": [],
+    "persistence_column": null,
+    "persistence_direction": 1
+  },
+  "source_access_recipe": "Download calwatrs-geospatial.zip through source_io.fetch. Select the archive member whose parsed header contains APP_IDENTIFICATION_NUMBER, APP_APPLIED_DATE, APP_STATUS, WR_APP_CLAIM_TYPE, WR_APP_SUBTYPE, POLY_DELTA_ACP, and the POLY_ geospatial fields used below; stream it in chunks. Strip application identifiers and statuses, parse APP_APPLIED_DATE to dates, exclude invalid and out-of-window dates, count Active and Submitted - Pending Acceptance without labeling them, and fail on unknown statuses among date-eligible applications. Keep Approved, Cancelled, and Rejected. Deduplicate to one row per application: pipe-join sorted unique values for WR_APP_CLAIM_TYPE, WR_APP_SUBTYPE, POLY_DELTA_ACP as DIVERSION_IN_DELTA, POLY_COUNTY, POLY_HUC8, POLY_BASIN_NAME, and POLY_WATERSHED_NAME; take the first nonempty nonzero source-order POLY_LATITUDE and POLY_LONGITUDE, treating numeric zero as the publisher missing sentinel. Do not derive or ship DIVERSION_IN_FASS, DIVERSION_IN_WILDANDSCENIC, POLY_SOURCE, or INSTREAMFLOW. Label Cancelled or Rejected as 1 and Approved as 0. Split by APP_APPLIED_DATE with train before 2001-01-01, eval from 2001-01-01 to before 2011-01-01, and holdout from 2011-01-01 to before 2016-01-01. Do not use holdout for feature, threshold, or split choices."
+}

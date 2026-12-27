@@ -1,0 +1,211 @@
+{
+  "protocol": "Existing unmodified runner baseline on public validation only; no holdout scoring",
+  "rows": 623,
+  "metrics": {
+    "full_model": {
+      "auc": 0.9309982174688057,
+      "brier": 0.0955100413068153
+    },
+    "majority_prior": {
+      "auc": 0.5,
+      "brier": 0.2429710331853098
+    },
+    "calendar_identity": {
+      "auc": 0.49077837195484253,
+      "brier": 0.23364858610097575
+    }
+  },
+  "by_year": {
+    "2001": {
+      "rows": 130,
+      "positive_rate": 0.3769230769230769,
+      "metrics": {
+        "full_model": {
+          "auc": 0.973670949861426,
+          "brier": 0.07430293837786993
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.28362757464684907
+        },
+        "calendar_identity": {
+          "auc": 0.42239858906525574,
+          "brier": 0.26302914777488384
+        }
+      }
+    },
+    "2002": {
+      "rows": 114,
+      "positive_rate": 0.40350877192982454,
+      "metrics": {
+        "full_model": {
+          "auc": 0.8727621483375959,
+          "brier": 0.13666657699887808
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.30191474124247597
+        },
+        "calendar_identity": {
+          "auc": 0.4111253196930946,
+          "brier": 0.2973410078645834
+        }
+      }
+    },
+    "2003": {
+      "rows": 111,
+      "positive_rate": 0.45045045045045046,
+      "metrics": {
+        "full_model": {
+          "auc": 0.980327868852459,
+          "brier": 0.06041840047025586
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.33420392138868504
+        },
+        "calendar_identity": {
+          "auc": 0.5122950819672131,
+          "brier": 0.3045699622715327
+        }
+      }
+    },
+    "2004": {
+      "rows": 42,
+      "positive_rate": 0.38095238095238093,
+      "metrics": {
+        "full_model": {
+          "auc": 0.9206730769230769,
+          "brier": 0.11604807381360838
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.2863991611722196
+        },
+        "calendar_identity": {
+          "auc": 0.8028846153846154,
+          "brier": 0.2254053892711986
+        }
+      }
+    },
+    "2005": {
+      "rows": 41,
+      "positive_rate": 0.04878048780487805,
+      "metrics": {
+        "full_model": {
+          "auc": 0.9230769230769231,
+          "brier": 0.038447427087761596
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.05791227200752285
+        },
+        "calendar_identity": {
+          "auc": 0.6538461538461537,
+          "brier": 0.08259101681107323
+        }
+      }
+    },
+    "2006": {
+      "rows": 36,
+      "positive_rate": 0.1388888888888889,
+      "metrics": {
+        "full_model": {
+          "auc": 0.9741935483870968,
+          "brier": 0.04947952737888029
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.11989400097382025
+        },
+        "calendar_identity": {
+          "auc": 0.6258064516129033,
+          "brier": 0.13129539222679334
+        }
+      }
+    },
+    "2007": {
+      "rows": 29,
+      "positive_rate": 0.1724137931034483,
+      "metrics": {
+        "full_model": {
+          "auc": 0.925,
+          "brier": 0.10869973271289922
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.142954353856018
+        },
+        "calendar_identity": {
+          "auc": 0.6541666666666668,
+          "brier": 0.13814840233172623
+        }
+      }
+    },
+    "2008": {
+      "rows": 33,
+      "positive_rate": 0.30303030303030304,
+      "metrics": {
+        "full_model": {
+          "auc": 0.8630434782608696,
+          "brier": 0.1451781364623033
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.23279988456587947
+        },
+        "calendar_identity": {
+          "auc": 0.4217391304347826,
+          "brier": 0.2425080798662545
+        }
+      }
+    },
+    "2009": {
+      "rows": 50,
+      "positive_rate": 0.18,
+      "metrics": {
+        "full_model": {
+          "auc": 0.8604336043360434,
+          "brier": 0.1170776775027485
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.14817258227964678
+        },
+        "calendar_identity": {
+          "auc": 0.28184281842818426,
+          "brier": 0.17488357730398593
+        }
+      }
+    },
+    "2010": {
+      "rows": 37,
+      "positive_rate": 0.16216216216216217,
+      "metrics": {
+        "full_model": {
+          "auc": 0.717741935483871,
+          "brier": 0.1494124403101449
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.13590269382408726
+        },
+        "calendar_identity": {
+          "auc": 0.5295698924731183,
+          "brier": 0.14410805119609965
+        }
+      }
+    }
+  },
+  "majority_accuracy": 0.6821829855537721,
+  "calendar_identity_unseen_rows": 0,
+  "persistence": "Not applicable; see construction notes",
+  "limitations": [
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "runner_files": {
+    "train.py": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+    "validate.py": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+    "validate.sh": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+  }
+}

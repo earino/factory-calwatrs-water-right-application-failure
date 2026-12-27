@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://data.ca.gov/@california-state-water-resources-control-board/calwatrs-geospatial",
+    "bytes": 58492,
+    "sha256": "c771cc6c938a240bfbaee73737e83f86a8bc186501adb0d2566ad4583b79959c",
+    "retrieved_at_unix": 1798385422.559523,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/ffaafa32-04c2-4d3e-9765-8338e6268c7a/download/geospatial_relationships_datadictionary.csv",
+    "bytes": 25626,
+    "sha256": "eeabef1855d21f80d9cee0540b358bcc221c548f91784b12c0211fbb3e9b30a3",
+    "retrieved_at_unix": 1798385423.8515477,
+    "transport_attempts": 1
+  },
+  "calwatrs-geospatial.zip": {
+    "url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+    "bytes": 13170897,
+    "sha256": "a285dc407aeccda06806e5d0c32d1685e44d95deca528e3a37b1c309669dd354",
+    "retrieved_at_unix": 1798385426.5558736,
+    "transport_attempts": 1
+  }
+}

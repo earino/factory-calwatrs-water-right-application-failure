@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "terms_url": "https://data.ca.gov/@california-state-water-resources-control-board/calwatrs-geospatial",
+  "terms_sha256": "c771cc6c938a240bfbaee73737e83f86a8bc186501adb0d2566ad4583b79959c",
+  "terms_origin": "live fetch",
+  "documentation_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/ffaafa32-04c2-4d3e-9765-8338e6268c7a/download/geospatial_relationships_datadictionary.csv",
+  "documentation_sha256": "eeabef1855d21f80d9cee0540b358bcc221c548f91784b12c0211fbb3e9b30a3",
+  "documentation_captured": true,
+  "quoted_excerpt": "No restrictions on public use",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "calwatrs-water-right-application-failure",
+  "description": "Will a new California water-right application be cancelled or rejected rather than approved?",
+  "target": "cancelled_or_rejected",
+  "positive_label": 1,
+  "id_columns": [
+    "APP_IDENTIFICATION_NUMBER"
+  ],
+  "columns": [
+    "APP_IDENTIFICATION_NUMBER",
+    "APP_APPLIED_DATE",
+    "WR_APP_CLAIM_TYPE",
+    "WR_APP_SUBTYPE",
+    "DIVERSION_IN_DELTA",
+    "POLY_COUNTY",
+    "POLY_HUC8",
+    "POLY_BASIN_NAME",
+    "POLY_WATERSHED_NAME",
+    "POLY_LATITUDE",
+    "POLY_LONGITUDE",
+    "cancelled_or_rejected"
+  ],
+  "rows": {
+    "train": 2973,
+    "eval": 623,
+    "holdout": 630
+  },
+  "positive_rate": {
+    "train": 0.15607130844265052,
+    "eval": 0.31781701444622795,
+    "holdout": 0.32222222222222224
+  },
+  "split": {
+    "eval": {
+      "end": "2011-01-01T00:00:00.000",
+      "start": "2001-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2016-01-01T00:00:00.000",
+      "start": "2011-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2001-01-01T00:00:00.000",
+      "start": "1990-01-01T00:00:00.000"
+    }
+  },
+  "split_description": "Fixed chronological boundaries by APP_APPLIED_DATE: train 1990-01-01 to 2000-12-31 (2,973 applications; 464 cancelled/rejected), eval 2001-01-01 to 2010-12-31 (623; 198), holdout 2011-01-01 to 2015-12-31 (630; 203). No random shuffling; no application crosses splits."
+}

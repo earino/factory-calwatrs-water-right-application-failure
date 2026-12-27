@@ -1,0 +1,135 @@
+{
+  "construction": {
+    "access_recipe": "Download calwatrs-geospatial.zip through source_io.fetch. Select the archive member whose parsed header contains APP_IDENTIFICATION_NUMBER, APP_APPLIED_DATE, APP_STATUS, WR_APP_CLAIM_TYPE, WR_APP_SUBTYPE, POLY_DELTA_ACP, and the POLY_ geospatial fields used below; stream it in chunks. Strip application identifiers and statuses, parse APP_APPLIED_DATE to dates, exclude invalid and out-of-window dates, count Active and Submitted - Pending Acceptance without labeling them, and fail on unknown statuses among date-eligible applications. Keep Approved, Cancelled, and Rejected. Deduplicate to one row per application: pipe-join sorted unique values for WR_APP_CLAIM_TYPE, WR_APP_SUBTYPE, POLY_DELTA_ACP as DIVERSION_IN_DELTA, POLY_COUNTY, POLY_HUC8, POLY_BASIN_NAME, and POLY_WATERSHED_NAME; take the first nonempty nonzero source-order POLY_LATITUDE and POLY_LONGITUDE, treating numeric zero as the publisher missing sentinel. Do not derive or ship DIVERSION_IN_FASS, DIVERSION_IN_WILDANDSCENIC, POLY_SOURCE, or INSTREAMFLOW. Label Cancelled or Rejected as 1 and Approved as 0. Split by APP_APPLIED_DATE with train before 2001-01-01, eval from 2001-01-01 to before 2011-01-01, and holdout from 2011-01-01 to before 2016-01-01. Do not use holdout for feature, threshold, or split choices.",
+    "expected_size": "13,169,060-byte ZIP; 109,564 relationship rows; 24,553 distinct applications with non-null APP_IDENTIFICATION_NUMBER; 4,226 applications in the 1990-2015 cohort (2,973 train / 623 eval / 630 holdout).",
+    "format": "ZIP containing a tabular geospatial-relationship extract and a CSV data dictionary; the publisher preview exposes a flat table with 109,564 rows and 113 fields.",
+    "source_examples": "APP_STATUS values observed: Approved (22,263), Cancelled (1,015), Rejected (484), Active (772), Submitted - Pending Acceptance (19). APP_APPLIED_DATE ranges 1700-01-01 to 2026-09-26, so early invalid dates must be filtered. WR_APP_CLAIM_TYPE examples: Riparian, Registration; WR_APP_SUBTYPE examples: Registration Domestic, Stockpond."
+  },
+  "dataset_id": "calwatrs-water-right-application-failure",
+  "evidence": [
+    {
+      "claim": "The publisher designates the dataset Creative Commons Attribution.",
+      "quote": "\"license_id\": \"cc-by\", \"license_title\": \"Creative Commons Attribution\"",
+      "url": "https://publish.data.ca.gov/api/3/action/package_show?id=21d7fd1d-9f9b-4ab5-81cb-a88a767deb84"
+    },
+    {
+      "claim": "The publisher's rights field states no restrictions on public use.",
+      "quote": "\"rights\": \"No restrictions on public use\"",
+      "url": "https://publish.data.ca.gov/api/3/action/package_show?id=21d7fd1d-9f9b-4ab5-81cb-a88a767deb84"
+    },
+    {
+      "claim": "APP_STATUS is the current lifecycle status of a water-right application.",
+      "quote": "Indicates the current lifecycle status of a water right application.",
+      "url": "https://publish.data.ca.gov/api/3/action/datastore_search?resource_id=ffaafa32-04c2-4d3e-9765-8338e6268c7a&limit=101"
+    },
+    {
+      "claim": "APP_APPLIED_DATE is the date the application was signed and submitted.",
+      "quote": "The date and time when the water-right application was signed and submitted by the applicant.",
+      "url": "https://publish.data.ca.gov/api/3/action/datastore_search?resource_id=ffaafa32-04c2-4d3e-9765-8338e6268c7a&limit=101"
+    },
+    {
+      "claim": "Observed status counts include 22,263 Approved, 1,015 Cancelled, 484 Rejected, 772 Active, and 19 Submitted-Pending applications.",
+      "quote": "\"APP_STATUS\": \"Cancelled\", \"n\": 1015",
+      "url": "https://publish.data.ca.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22APP_STATUS%22%2C%20COUNT(DISTINCT%20%22APP_IDENTIFICATION_NUMBER%22)%20as%20n%20FROM%20%221cc571c2-f761-4101-931e-c570578c5a21%22%20WHERE%20%22APP_IDENTIFICATION_NUMBER%22%20IS%20NOT%20NULL%20GROUP%20BY%20%22APP_STATUS%22"
+    },
+    {
+      "claim": "The fixed chronological split yields 2,973 train, 623 eval, and 630 holdout applications, with 464, 198, and 203 cancelled/rejected respectively.",
+      "quote": "\"split\": \"holdout\", \"n\": 630, \"fails\": 203",
+      "url": "https://publish.data.ca.gov/api/3/action/datastore_search_sql?sql=SELECT%20CASE%20WHEN%20%22APP_APPLIED_DATE%22%20BETWEEN%20%271990-01-01%27%20AND%20%272000-12-31%27%20THEN%20%27train%27%20WHEN%20%22APP_APPLIED_DATE%22%20BETWEEN%20%272001-01-01%27%20AND%20%272010-12-31%27%20THEN%20%27eval%27%20WHEN%20%22APP_APPLIED_DATE%22%20BETWEEN%20%272011-01-01%27%20AND%20%272015-12-31%27%20THEN%20%27holdout%27%20END%20AS%20split%2C%20COUNT(DISTINCT%20%22APP_IDENTIFICATION_NUMBER%22)%20AS%20n%2C%20COUNT(DISTINCT%20CASE%20WHEN%20%22APP_STATUS%22%20IN%20(%27Cancelled%27%2C%27Rejected%27)%20THEN%20%22APP_IDENTIFICATION_NUMBER%22%20END)%20AS%20fails%2C%20COUNT(DISTINCT%20CASE%20WHEN%20%22APP_STATUS%22%3D%27Approved%27%20THEN%20%22APP_IDENTIFICATION_NUMBER%22%20END)%20AS%20approved%20FROM%20%221cc571c2-f761-4101-931e-c570578c5a21%22%20WHERE%20%22APP_STATUS%22%20IN%20(%27Approved%27%2C%27Cancelled%27%2C%27Rejected%27)%20AND%20%22APP_APPLIED_DATE%22%20BETWEEN%20%271990-01-01%27%20AND%20%272015-12-31%27%20GROUP%20BY%20split%20ORDER%20BY%20split"
+    }
+  ],
+  "limitations": [
+    "Only applications with at least one mapped geospatial relationship are included; applications without a mapped feature are excluded, so the population is not all CalWATRS applications.",
+    "The dataset is a current snapshot (2026-12-14); APP_STATUS may reflect later administrative actions, and application attributes may have been updated after filing.",
+    "Cancelled combines applicant withdrawal and administrative cancellation; the dataset does not distinguish them.",
+    "Beneficial-use fields (WR_APP_CLAIM_BENEFICIALPURPOSESOFUSE, GR_PURPOSE_OF_USE) were excluded because the dictionary describes them as 'Authorized, requested, or claimed' and they may reflect post-decision authorized uses for approved applications.",
+    "WR_APP_FACEVALUE and POLY_MAXFLOWRATE were excluded because they can reflect approved or authorized amounts rather than filing-time requests.",
+    "The geospatial dataset contains no participant names; the separate Participants dataset, which includes personal names and addresses, was not used.",
+    "Water-right outcomes depend on unobserved factors such as protests, water availability, and policy changes.",
+    "The portal labels the dataset 'No restrictions on public use' while also designating it Creative Commons Attribution; CC BY attribution is provided and treated as controlling.",
+    "Retrospective snapshot; it does not establish historical operational availability."
+  ],
+  "reason": "The current CalWATRS geospatial dataset is directly downloadable as a 13 MB ZIP, documented by a 101-field CSV data dictionary, designated Creative Commons Attribution, and contains application-level status and filing-date fields. Observed terminal statuses support a clean, independent application-level binary task with fixed chronological splits and 4,226 cohort records.",
+  "source": {
+    "attribution": "California State Water Resources Control Board, CalWATRS Water Rights Geospatial Data",
+    "citation": "",
+    "documentation_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/ffaafa32-04c2-4d3e-9765-8338e6268c7a/download/geospatial_relationships_datadictionary.csv",
+    "license": "Creative Commons Attribution (CC BY)",
+    "publisher": "California State Water Resources Control Board",
+    "redistribution": true,
+    "terms_excerpt": "No restrictions on public use",
+    "terms_url": "https://data.ca.gov/@california-state-water-resources-control-board/calwatrs-geospatial",
+    "urls": [
+      "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip"
+    ]
+  },
+  "task": {
+    "decision_user": "California State Water Resources Control Board permitting staff triaging new applications, and prospective applicants assessing filing risk.",
+    "features": [
+      {
+        "availability": "Present in the current extract; filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "Type of water-right claim or application recorded with the application, for example Appropriative, Riparian, or Registration.",
+        "name": "WR_APP_CLAIM_TYPE"
+      },
+      {
+        "availability": "Present in the current extract; filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "Application subtype recorded with the application, for example Registration Domestic or Stockpond.",
+        "name": "WR_APP_SUBTYPE"
+      },
+      {
+        "availability": "Derived from POLY_DELTA_ACP in the current mapped extract; publisher documents POLY_DELTA_ACP as a Delta ACP OpenET flag, so this is a loose proxy; mapping date and filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "Derived from POLY_DELTA_ACP; raw values are pipe-joined across mapped rows. The publisher flag is a Delta ACP OpenET indicator, so this is a loose proxy for a Sacramento-San Joaquin Delta location rather than a verified geographic Delta indicator.",
+        "name": "DIVERSION_IN_DELTA"
+      },
+      {
+        "availability": "Present in the current mapped extract; mapped geometry may postdate filing; filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "Sorted pipe-joined unique county values across the application mapped geospatial rows.",
+        "name": "POLY_COUNTY"
+      },
+      {
+        "availability": "Present in the current mapped extract; filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "Sorted pipe-joined unique 8-digit hydrologic unit codes across mapped rows.",
+        "name": "POLY_HUC8"
+      },
+      {
+        "availability": "Present in the current mapped extract; filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "Sorted pipe-joined unique subbasin names across mapped rows.",
+        "name": "POLY_BASIN_NAME"
+      },
+      {
+        "availability": "Present in the current mapped extract; filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "Sorted pipe-joined unique watershed names across mapped rows.",
+        "name": "POLY_WATERSHED_NAME"
+      },
+      {
+        "availability": "Present in the current mapped extract; numeric zero treated as the publisher missing sentinel; first nonzero nonempty source-order selection and filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "First nonempty nonzero latitude in source row order across mapped rows; decimal degrees WGS84; numeric zero is the publisher missing sentinel and becomes empty.",
+        "name": "POLY_LATITUDE"
+      },
+      {
+        "availability": "Present in the current mapped extract; numeric zero treated as the publisher missing sentinel; first nonzero nonempty source-order selection and filing-time availability assumed.",
+        "evidence_url": "https://publish.data.ca.gov/dataset/21d7fd1d-9f9b-4ab5-81cb-a88a767deb84/resource/1cc571c2-f761-4101-931e-c570578c5a21/download/calwatrs-geospatial.zip",
+        "meaning": "First nonempty nonzero longitude in source row order across mapped rows; decimal degrees WGS84; numeric zero is the publisher missing sentinel and becomes empty.",
+        "name": "POLY_LONGITUDE"
+      }
+    ],
+    "outcome_horizon": "Terminal application status observed by the 2026-12-14 dataset snapshot; the 2011-2015 holdout has at least about 11 years of follow-up.",
+    "population": "Applications with a non-null APP_IDENTIFICATION_NUMBER, a valid APP_APPLIED_DATE from 1990-01-01 through 2015-12-31, at least one geospatial relationship row, and a terminal APP_STATUS in Approved, Cancelled, or Rejected; one row per application after deterministic dedupe. Active and Submitted - Pending Acceptance are excluded and counted.",
+    "prediction_time": "At the application filing date APP_APPLIED_DATE, before acceptance or any decision; features are application-side or mapped location attributes from a current snapshot, with historical availability assumed. Claim flags and POLY_SOURCE are not used because prior review found outcome-aligned missingness without evidence of intake-time population.",
+    "question": "Will a new California water-right application be cancelled or rejected rather than approved?",
+    "simple_references": "Majority class Approved per split; application-year and decade base rates; application-type and county or basin base rates.",
+    "split_policy": "Fixed chronological boundaries by APP_APPLIED_DATE: train 1990-01-01 to 2000-12-31 (2,973 applications; 464 cancelled/rejected), eval 2001-01-01 to 2010-12-31 (623; 198), holdout 2011-01-01 to 2015-12-31 (630; 203). No random shuffling; no application crosses splits.",
+    "target": "1 if APP_STATUS is Cancelled or Rejected; 0 if Approved. Exclude Active and Submitted - Pending Acceptance; one row per application.",
+    "usefulness": "Predicts a later administrative outcome from filing-time application and mapped location attributes; the label is not a copy of an input field. This is retrospective snapshot research, not a historical forecasting claim."
+  },
+  "title": "Will a new California water-right application be cancelled or rejected rather than approved?",
+  "verdict": "ready"
+}

@@ -1,0 +1,264 @@
+{
+  "checks": [
+    {
+      "check": "source_fields_present",
+      "observed": "selected archive member GEOSPATIAL_RELATIONSHIPS.csv; observed headers ['GR_NAME', 'GR_RELATIONSHIP_TYPE', 'GR_STATUS', 'GR_STATUS_REASON', 'GR_FEATURE_TYPE', 'GR_IS_MAIN_FEATURE', 'GR_IS_TRANSFER', 'GR_START_DATE', 'GR_END_DATE', 'GR_BEGIN_TYPICAL_DRY_MONTH', 'GR_BEGIN_TYPICAL_DRY_DAY', 'GR_END_TYPICAL_DRY_MONTH', 'GR_END_TYPICAL_DRY_DAY', 'GR_PURPOSE_OF_USE', 'GR_DIRECT_DIVERSION_USE', 'GR_WATERCOURSE_NAME', 'GR_DRY_DOWNSTREAM_CHECK', 'GR_MEASUREMENT_DEVICE_TYPE', 'GR_MEASUREMENT_DEVICE_OTHER', 'GR_MEASUREMENT_ACCURACY', 'GR_MEASUREMENT_DESCRIPTION', 'GR_APPLICATION_NUMBER', 'GR_SPLIT_NUMBER', 'GR_MIGRATION_INDICATOR', 'GR_CONVERSION_ID', 'GR_OBJECT_ID', 'GR_WATER_CLAIMS_FORMULA', 'WR_APP_CLAIM_NAME', 'WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'WR_APP_CLAIM_STATUS', 'WR_APP_FACEVALUE', 'WR_APP_FACEVALUE_UNIT', 'WR_APP_CLAIM_PRIORITYDATE', 'WR_CLAIM_PRIORITY_DATE_STATUS', 'WR_APP_ANNUAL_FEE_STATUS', 'WR_CLAIM_CURTAILMENT_STATUS', 'WR_APP_CLAIM_BENEFICIALPURPOSESOFUSE', 'WR_APP_CLAIM_REVOKE_REJECT_INACTIVATION_DATE', 'WR_APP_CLAIM_IN_FULLY_APPROPRIATED_STREAM', 'WR_APP_CLAIM_IN_WILD_AND_SCENIC', 'APP_STATUS', 'APP_IDENTIFICATION_NUMBER', 'APP_APPLIED_DATE', 'CLAIM_STATUS', 'CLAIM_STATEMENT_NUMBER', 'CLAIM_PRIMARY_TYPE', 'CLAIM_SECONDARY_TYPE', 'CHGPET_NAME', 'CHGPET_STATUS', 'CHGPET_CATEGORY', 'CHGPET_FLATFILE', 'CHGPET_APPLICATION_TYPE', 'CHGPET_TYPE', 'POLY_NAME', 'POLY_DATA_TYPE', 'POLY_FEATURE_TYPE', 'POLY_DMS_STATUS', 'POLY_RECORD_TYPE', 'POLY_COUNTY', 'POLY_HUC6', 'POLY_HUC8', 'POLY_HUC10', 'POLY_HUC12', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_TOWNSHIP_NUMBER', 'POLY_TOWNSHIP_DIRECTION', 'POLY_SECTION_NUMBER', 'POLY_RANGE_NUMBER', 'POLY_RANGE_DIRECTION', 'POLY_LATITUDE', 'POLY_LONGITUDE', 'POLY_NORTHING', 'POLY_EASTING', 'POLY_SOURCE', 'POLY_NHDTRIBUTARY', 'POLY_DELTA_ACP', 'POLY_SPECIAL_AREA', 'POLY_CALC_AREA', 'POLY_APPROXIMATE_AREA', 'BL_BLA_CLAIM_INITIAL_FILING_USE_AREA', 'POLY_BL_BLA_CLAIM_NET_USE_ACREAGE', 'POLY_BL_BLA_CLAIM_NET_USE_ACREAGE_SOURCE', 'POLY_MAXFLOWRATE', 'POLY_MAXFLOWRATEUNIT', 'POLY_CHILD_NAME', 'POLY_CHILD_DATA_TYPE', 'POLY_CHILD_FEATURE_TYPE', 'POLY_CHILD_AREA', 'POLY_CHILD_LATITUDE', 'POLY_CHILD_LONGITUDE', 'POLY_CHILD_NORTHING', 'POLY_CHILD_EASTING', 'MEASUREDEV_NAME', 'MEASUREDEV_STATUS', 'MEASUREDEV_DESCRIPTION', 'MEASUREDEV_SERIAL_NUMBER', 'MEASUREDEV_TYPE', 'PRJ_NAME', 'PRJ_TYPE']",
+      "expected": "application key, filing date, lifecycle status, claim and mapped location fields used by the task",
+      "passed": true
+    },
+    {
+      "check": "removed_proxy_fields_absent",
+      "observed": "shipped features ['WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'DIVERSION_IN_DELTA', 'POLY_COUNTY', 'POLY_HUC8', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_LATITUDE', 'POLY_LONGITUDE']",
+      "expected": "no DIVERSION_IN_FASS, DIVERSION_IN_WILDANDSCENIC, or POLY_SOURCE",
+      "passed": true
+    },
+    {
+      "check": "source_relationship_rows",
+      "observed": "109564",
+      "expected": 109564,
+      "passed": true
+    },
+    {
+      "check": "source_distinct_applications",
+      "observed": "24553",
+      "expected": 24553,
+      "passed": true
+    },
+    {
+      "check": "claim_type_source_examples",
+      "observed": "matched examples ['Riparian', 'Registration']",
+      "expected": "at least one published WR_APP_CLAIM_TYPE example appears",
+      "passed": true
+    },
+    {
+      "check": "subtype_source_examples",
+      "observed": "matched examples ['Registration Domestic', 'Stockpond']",
+      "expected": "at least one published WR_APP_SUBTYPE example appears",
+      "passed": true
+    },
+    {
+      "check": "status_one_per_application",
+      "observed": "conflicting applications 0",
+      "expected": "one lifecycle status per application",
+      "passed": true
+    },
+    {
+      "check": "status_inventory",
+      "observed": "{'Active': 772, 'Approved': 22263, 'Cancelled': 1015, 'Rejected': 484, 'Submitted - Pending Acceptance': 19}",
+      "expected": "{'Approved': 22263, 'Cancelled': 1015, 'Rejected': 484, 'Active': 772, 'Submitted - Pending Acceptance': 19}",
+      "passed": true
+    },
+    {
+      "check": "in_window_rows_present",
+      "observed": "in-window rows 12687; invalid dates 49881; outside-window dates 46996",
+      "expected": "at least one valid in-window row; invalid and outside-window dates are excluded, never labeled",
+      "passed": true
+    },
+    {
+      "check": "in_window_status_mix",
+      "observed": "{'Cancelled': 672, 'Approved': 3361, 'Rejected': 193, 'Active': 508, 'Submitted - Pending Acceptance': 6}",
+      "expected": "terminal statuses retained; Active and Submitted - Pending Acceptance excluded; unknown statuses not labeled",
+      "passed": true
+    },
+    {
+      "check": "terminal_cohort_applications",
+      "observed": "4226",
+      "expected": 4226,
+      "passed": true
+    },
+    {
+      "check": "one_filing_date_per_application",
+      "observed": "conflicting applications 0",
+      "expected": "one APP_APPLIED_DATE per application",
+      "passed": true
+    },
+    {
+      "check": "time_column_iso_date",
+      "observed": "bad values 0",
+      "expected": "YYYY-MM-DD calendar dates",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_WR_APP_CLAIM_TYPE",
+      "observed": "nonempty rows 4226 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_WR_APP_SUBTYPE",
+      "observed": "nonempty rows 4226 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_DIVERSION_IN_DELTA",
+      "observed": "nonempty rows 4226 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_POLY_COUNTY",
+      "observed": "nonempty rows 4226 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_POLY_HUC8",
+      "observed": "nonempty rows 4226 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_POLY_BASIN_NAME",
+      "observed": "nonempty rows 4226 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_POLY_WATERSHED_NAME",
+      "observed": "nonempty rows 4226 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_POLY_LATITUDE",
+      "observed": "nonempty rows 4193 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "feature_nonempty_POLY_LONGITUDE",
+      "observed": "nonempty rows 4193 of 4226",
+      "expected": "at least one nonempty value; missing remains empty and is not zero",
+      "passed": true
+    },
+    {
+      "check": "coordinate_zero_sentinel_removed_POLY_LATITUDE",
+      "observed": "selected zero values 0",
+      "expected": "no selected coordinate equals the publisher missing sentinel zero",
+      "passed": true
+    },
+    {
+      "check": "coordinate_zero_sentinel_removed_POLY_LONGITUDE",
+      "observed": "selected zero values 0",
+      "expected": "no selected coordinate equals the publisher missing sentinel zero",
+      "passed": true
+    },
+    {
+      "check": "duplicate_application_ids",
+      "observed": "0",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "target_binary",
+      "observed": "[0, 1]",
+      "expected": "[0, 1]",
+      "passed": true
+    },
+    {
+      "check": "constructed_application_count",
+      "observed": "4226",
+      "expected": 4226,
+      "passed": true
+    },
+    {
+      "check": "total_positives",
+      "observed": "865",
+      "expected": 865,
+      "passed": true
+    },
+    {
+      "check": "unit_range_POLY_LATITUDE",
+      "observed": "nonempty 4193; min 32.61439387; max 41.99913137; unparseable 0; out_of_range 0",
+      "expected": "decimal degrees within [-90.0, 90.0]",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "unit_range_POLY_LONGITUDE",
+      "observed": "nonempty 4193; min -124.35151709; max -115.04843342; unparseable 0; out_of_range 0",
+      "expected": "decimal degrees within [-180.0, 180.0]",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "split_train_applications",
+      "observed": "2973",
+      "expected": 2973,
+      "passed": true
+    },
+    {
+      "check": "split_train_positives",
+      "observed": "464",
+      "expected": 464,
+      "passed": true
+    },
+    {
+      "check": "split_train_binary_target",
+      "observed": "[0, 1]",
+      "expected": "[0, 1]",
+      "passed": true
+    },
+    {
+      "check": "split_train_columns",
+      "observed": "['APP_IDENTIFICATION_NUMBER', 'APP_APPLIED_DATE', 'WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'DIVERSION_IN_DELTA', 'POLY_COUNTY', 'POLY_HUC8', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_LATITUDE', 'POLY_LONGITUDE', 'cancelled_or_rejected']",
+      "expected": "['APP_IDENTIFICATION_NUMBER', 'APP_APPLIED_DATE', 'WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'DIVERSION_IN_DELTA', 'POLY_COUNTY', 'POLY_HUC8', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_LATITUDE', 'POLY_LONGITUDE', 'cancelled_or_rejected']",
+      "passed": true
+    },
+    {
+      "check": "split_eval_applications",
+      "observed": "623",
+      "expected": 623,
+      "passed": true
+    },
+    {
+      "check": "split_eval_positives",
+      "observed": "198",
+      "expected": 198,
+      "passed": true
+    },
+    {
+      "check": "split_eval_binary_target",
+      "observed": "[0, 1]",
+      "expected": "[0, 1]",
+      "passed": true
+    },
+    {
+      "check": "split_eval_columns",
+      "observed": "['APP_IDENTIFICATION_NUMBER', 'APP_APPLIED_DATE', 'WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'DIVERSION_IN_DELTA', 'POLY_COUNTY', 'POLY_HUC8', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_LATITUDE', 'POLY_LONGITUDE', 'cancelled_or_rejected']",
+      "expected": "['APP_IDENTIFICATION_NUMBER', 'APP_APPLIED_DATE', 'WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'DIVERSION_IN_DELTA', 'POLY_COUNTY', 'POLY_HUC8', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_LATITUDE', 'POLY_LONGITUDE', 'cancelled_or_rejected']",
+      "passed": true
+    },
+    {
+      "check": "split_holdout_applications",
+      "observed": "630",
+      "expected": 630,
+      "passed": true
+    },
+    {
+      "check": "split_holdout_positives",
+      "observed": "203",
+      "expected": 203,
+      "passed": true
+    },
+    {
+      "check": "split_holdout_binary_target",
+      "observed": "[0, 1]",
+      "expected": "[0, 1]",
+      "passed": true
+    },
+    {
+      "check": "split_holdout_columns",
+      "observed": "['APP_IDENTIFICATION_NUMBER', 'APP_APPLIED_DATE', 'WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'DIVERSION_IN_DELTA', 'POLY_COUNTY', 'POLY_HUC8', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_LATITUDE', 'POLY_LONGITUDE', 'cancelled_or_rejected']",
+      "expected": "['APP_IDENTIFICATION_NUMBER', 'APP_APPLIED_DATE', 'WR_APP_CLAIM_TYPE', 'WR_APP_SUBTYPE', 'DIVERSION_IN_DELTA', 'POLY_COUNTY', 'POLY_HUC8', 'POLY_BASIN_NAME', 'POLY_WATERSHED_NAME', 'POLY_LATITUDE', 'POLY_LONGITUDE', 'cancelled_or_rejected']",
+      "passed": true
+    },
+    {
+      "check": "split_rows_partition_applications",
+      "observed": "4226",
+      "expected": 4226,
+      "passed": true
+    }
+  ]
+}

@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-dddf1f435981e3dc**
+
+[Dataset website](https://earino.github.io/factory-calwatrs-water-right-application-failure/versions/v-dddf1f435981e3dc/) · [GitHub release](https://github.com/earino/factory-calwatrs-water-right-application-failure/releases/tag/v-dddf1f435981e3dc) · [Hugging Face](https://huggingface.co/datasets/earino/factory-calwatrs-water-right-application-failure/tree/v-dddf1f435981e3dc) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: c2f74e77ec6ca29b6bca09da604273dbaeba02f535db6974906792ffc100a114
+<!-- /dataset-factory:links -->
+
 # Will a new California water-right application be cancelled or rejected rather than approved?
 
 Will a new California water-right application be cancelled or rejected rather than approved?
